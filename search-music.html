@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <title>Melodex - Résultats de recherche</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "primary": "#007bff",
+                            "background-light": "#f5f7f8",
+                            "background-dark": "#0f1923", // Dark background from theme
+                            "surface-dark": "#1a1a1a",    // Custom table surface
+                            "header-dark": "#202020",     // Custom header surface
+                        },
+                        fontFamily: {
+                            "display": ["Inter", "sans-serif"]
+                        },
+                        borderRadius: {
+                            "DEFAULT": "1rem",
+                            "lg": "2rem",
+                            "xl": "3rem",
+                            "full": "9999px"
+                        },
+                    },
+                },
+            }
+        </script>
+        <style>
+            body {
+                font-family: 'Inter', sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            .table-row-hover:hover {
+                background-color: #202020;
+                transform: translateY(-2px);
+                transition: all 0.2s ease-in-out;
+            }
+            .custom-scrollbar::-webkit-scrollbar {
+                width: 8px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-track {
+                background: #0f1923;
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb {
+                background: #2e4b6b;
+                border-radius: 10px;
+            }
+        </style>
+    </head>
+    <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display">
+    
+            <!-- Sticky Header -->
+        <header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                
+                        <!-- Logo -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-primary p-2 rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-2xl">graphic_eq</span>
+                        </div>
+                        <h1 class="text-2xl font-bold tracking-tight text-primary">Melodex</h1>
+                    </div>
+                    
+                        <!-- Search Bar -->
+                    <div class="flex-1 max-w-2xl px-8">
+                        <div class="relative group">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+                            </div>
+                            <input class="block w-full pl-12 pr-4 py-3 bg-slate-100 dark:bg-slate-800 border-none focus:ring-2 focus:ring-primary rounded-full text-slate-900 dark:text-slate-100 placeholder-slate-500 transition-all shadow-sm" placeholder="Rechercher des artistes, chansons..." type="text" value="The Beatles"/>
+                        </div>
+                    </div>
+
+                        <!-- Profile -->
+                    <div class="flex items-center gap-4">
+                        <button class="p-2 text-slate-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined">notifications</span>
+                        </button>
+                        <div class="h-10 w-10 rounded-full bg-primary/20 border-2 border-primary overflow-hidden flex items-center justify-center cursor-pointer">
+                            <img class="w-full h-full object-cover" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfFiq2d_oSn45Rxcdqc3sJtFyUIHtQB67zcXXqg99zVNqFJKNorDfD8pfYIAB1cmqVV1CFeu_yAlSruf6B-X2MuXYxjgy9xb4j8fK6cqoZCg6xK1d6HNPti3PBfrtB34Jg3dHj_H394wwiTmVNtGtdx-CY9umrjWmK4_D_Y5YUGxG2hZihFSWHWGoFoaQTWFcZLIa_96m3pPF0XMfEZWI9GP7hy9ZayCmegO752HrTwO0YX_6sc1h4med4QWBKrSGM04FkMoaADvo"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+        
+                <!-- Subheader & Filters -->
+            <div class="mb-8 space-y-6">
+                <h2 class="text-3xl font-bold dark:text-slate-100">42 résultats pour <span class="text-primary">"The Beatles"</span></h2>
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
+                        <button class="px-6 py-2 rounded-full bg-primary text-white font-medium text-sm whitespace-nowrap">Tous les résultats</button>
+                        <button class="px-6 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-medium text-sm transition-colors whitespace-nowrap">Albums</button>
+                        <button class="px-6 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-medium text-sm transition-colors whitespace-nowrap">Singles</button>
+                        <button class="px-6 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-medium text-sm transition-colors whitespace-nowrap">EPs</button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm text-slate-500 dark:text-slate-400">Trier par:</span>
+                        <button class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-full text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Date de sortie<span class="material-symbols-outlined text-sm">expand_more</span></button>
+                    </div>
+                </div>
+            </div>
+            
+                <!-- Data Table Container -->
+            <div class="bg-surface-dark rounded-xl overflow-hidden shadow-2xl border border-white/5">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="sticky top-0 bg-header-dark z-10">
+                            <tr>
+                                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-400 w-24">Image</th>
+                                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                                    <div class="flex items-center gap-1 cursor-pointer hover:text-white transition-colors">
+                                        Nom du chanteur<span class="material-symbols-outlined text-xs">unfold_more</span>
+                                    </div>
+                                </th>
+                                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                                    <div class="flex items-center gap-1 cursor-pointer hover:text-white transition-colors">
+                                        Titre de la chanson<span class="material-symbols-outlined text-xs">unfold_more</span>
+                                    </div>
+                                </th>
+                                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-400 text-center">Date de sortie</th>
+                                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-400">Crédits</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                        
+                                <!-- Row 1 -->
+                            <tr class="table-row-hover group cursor-pointer">
+                                <td class="px-6 py-4">
+                                    <img class="w-[60px] h-[60px] rounded-full object-cover shadow-lg border-2 border-white/10 group-hover:border-primary/50 transition-colors" data-alt="Abbey Road album cover iconic zebra crossing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe66tmwyxp8RsDVfcoCg-_bw0Zj2TbSsXEKv1EDnl4ySEFpEbwb6uHC-LUvSrKRm6iDzNaC2POgjqyft4afSSwWAmLXok5ILry92zIle80Pvap2y0l3wAz7T0j8JgUI-9Zh6GKIsKWT9VXSIGqQMGSJ45cJO7YnGi3B3hMMDAF3PUMS7VmSiEey0UnqpbetKrHRjxDa_KbmNMZ8igXpi7DQBRaKRzhs7FX3O-gWR33BJgXK15qBKlmFb5Y_4H7kyfb3wWkBt2Fx08"/>
+                                </td>
+                                <td class="px-6 py-4 font-medium text-slate-300">The Beatles</td>
+                                <td class="px-6 py-4 font-bold text-white text-lg">Abbey Road</td>
+                                <td class="px-6 py-4 text-center text-slate-400 tabular-nums">1969</td>
+                                <td class="px-6 py-4 text-xs text-slate-500 truncate max-w-[200px]">Producer: George Martin. Recorded at Abbey Road Studios. Engineered by Geoff Emerick.</td>
+                            </tr>
+                            
+                                <!-- Row 2 -->
+                            <tr class="table-row-hover group cursor-pointer">
+                                <td class="px-6 py-4">
+                                    <img class="w-[60px] h-[60px] rounded-full object-cover shadow-lg border-2 border-white/10 group-hover:border-primary/50 transition-colors" data-alt="Let It Be album cover four portraits" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsbuf8cWTUUYSheuQjuD9yu3v9_w3esxAljv9lW96Uo5X1rMBadpzbG969si5hjDIVCEjy_z1nuY6Jmg_s8v1xlZrAHcAYnDOx7GYgA3EZbuiJUi8VVPI5kt3wX4BWCRu7lD-cG3t31Ig3lIo1zAaHXdnFx32fuTnD0gHkGbELrSH2DusqCz1u0xXYeJ4Lj9o73K3rX03dibHYUK88bcP_1NmdBBixZUWuWjdplVQc651DooPv-VA8nIeiZZhGn4Bj8NNUWDoP7mI"/>
+                                </td>
+                                <td class="px-6 py-4 font-medium text-slate-300">The Beatles</td>
+                                <td class="px-6 py-4 font-bold text-white text-lg">Let It Be</td>
+                                <td class="px-6 py-4 text-center text-slate-400 tabular-nums">1970</td>
+                                <td class="px-6 py-4 text-xs text-slate-500 truncate max-w-[200px]">Producer: Phil Spector. Final studio album released by the band.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                    <!-- Load More Section -->
+                <div class="p-8 flex justify-center bg-header-dark/50 border-t border-white/5">
+                    <button class="flex items-center gap-3 px-8 py-3 bg-primary hover:bg-primary/90 text-white rounded-full font-bold transition-all transform active:scale-95 shadow-xl shadow-primary/20">Charger plus de résultats<span class="material-symbols-outlined">sync</span></button>
+                </div>
+            </div>
+        </main>
+
+            <!-- Footer -->
+        <footer class="bg-slate-100 dark:bg-background-dark/50 border-t border-slate-200 dark:border-slate-800 py-12 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="flex items-center gap-3 opacity-80">
+                        <div class="bg-slate-400 dark:bg-slate-700 p-1.5 rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-xl">graphic_eq</span>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Melodex</span>
+                    </div>
+                    <nav class="flex gap-8 text-sm font-medium text-slate-500 dark:text-slate-400">
+                        <a class="hover:text-primary transition-colors" href="#">Politique de confidentialité</a>
+                        <a class="hover:text-primary transition-colors" href="#">Conditions d'utilisation</a>
+                        <a class="hover:text-primary transition-colors" href="#">Contact</a>
+                        <a class="hover:text-primary transition-colors" href="#">API</a>
+                    </nav>
+                    <p class="text-sm text-slate-500 dark:text-slate-500">© 2026 Melodex Inc. Tous droits réservés.</p>
+                </div>
+            </div>
+        </footer>
+        <script>
+            // Configuration API via backend local
+            const API_BASE = 'http://localhost:3000/api';
+
+            // Récupérer la query depuis l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchQuery = urlParams.get('q') || '';
+
+            // Éléments du DOM
+            const searchInput = document.querySelector('header input[type="text"]');
+            const resultsTitle = document.querySelector('main h2');
+            const tableBody = document.querySelector('tbody');
+            const loadMoreButton = document.querySelector('footer button');
+
+            // Variables de pagination
+            let currentPage = 1;
+            let totalPages = 1;
+
+            // Pré-remplir l'input avec la recherche actuelle
+            if (searchInput && searchQuery) {
+                searchInput.value = searchQuery;
+            }
+
+            // Fonction pour effectuer l'appel API
+            async function searchDiscogs(query, page = 1) {
+                try {
+                    const url = `${API_BASE}/search?q=${encodeURIComponent(query)}&page=${page}`;
+                    
+                    const response = await fetch(url);
+
+                    if (!response.ok) {
+                        throw new Error(`Erreur API: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    console.error('Erreur lors de la recherche:', error);
+                    return null;
+                }
+            }
+
+            // Fonction pour extraire l'artiste du titre
+            function extractArtist(title) {
+                const parts = title.split(' - ');
+                return parts.length > 1 ? parts[0] : 'Artiste inconnu';
+            }
+
+            // Fonction pour extraire le titre de la chanson/release
+            function extractReleaseTitle(title) {
+                const parts = title.split(' - ');
+                return parts.length > 1 ? parts.slice(1).join(' - ') : title;
+            }
+
+            function extractCredits(details) {
+                // Vérifier si la tracklist existe
+                if (!details.tracklist || details.tracklist.length === 0) {
+                    return 'Crédits non disponibles';
+                }
+                
+                // Nettoyer le nom (enlever les numéros entre parenthèses comme "(5)")
+                function cleanName(name) {
+                    return name.replace(/\s*\(\d+\)\s*$/, '').trim();
+                }
+                
+                // Collecter tous les extraartists de toutes les tracks
+                const allCredits = [];
+                
+                details.tracklist.forEach(track => {
+                    if (track.extraartists && track.extraartists.length > 0) {
+                        track.extraartists.forEach(artist => {
+                            // Éviter les doublons
+                            const key = `${artist.role}-${artist.name}`;
+                            if (!allCredits.find(c => c.key === key)) {
+                                allCredits.push({
+                                    key: key,
+                                    role: artist.role,
+                                    name: cleanName(artist.name)
+                                });
+                            }
+                        });
+                    }
+                });
+                
+                // Si aucun crédit trouvé
+                if (allCredits.length === 0) {
+                    return 'Crédits non disponibles';
+                }
+                
+                // Formater les 3 premiers crédits
+                const formattedCredits = allCredits
+                    .slice(0, 3)
+                    .map(credit => `${credit.role}: ${credit.name}`)
+                    .join(' • ');
+                
+                return formattedCredits;
+            }
+
+            // Fonction pour récupérer les détails d'un release (pour les crédits)
+            async function getReleaseDetails(releaseId) {
+                try {
+                    const url = `${API_BASE}/release/${releaseId}`;
+                    const response = await fetch(url);
+                    
+                    if (!response.ok) {
+                        return null;
+                    }
+                    
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    console.error('Erreur détails release:', error);
+                    return null;
+                }
+            }
+
+            function extractCreditFromRelease(credits) {
+                const parts = title.split(' - ');
+                return parts.length > 1 ? parts.slice(1).join(' - ') : title;
+            }
+
+            // Fonction pour créer une ligne de tableau
+            async function createTableRow(result) {
+                const artist = extractArtist(result.title);
+                const releaseTitle = extractReleaseTitle(result.title);
+                const coverImage = result.cover_image || result.thumb || 'https://via.placeholder.com/60x60?text=No+Image';
+                const year = result.year || 'N/A';
+
+                const row = document.createElement('tr');
+                row.className = 'table-row-hover group cursor-pointer';
+                row.onclick = () => goToDetail(result.id);
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4">
+                        <img class="w-[60px] h-[60px] rounded-full object-cover shadow-lg border-2 border-white/10 group-hover:border-primary/50 transition-colors" 
+                            src="${coverImage}" 
+                            alt="${releaseTitle}"/>
+                    </td>
+                    <td class="px-6 py-4 font-medium text-slate-300">${artist}</td>
+                    <td class="px-6 py-4 font-bold text-white text-lg">${releaseTitle}</td>
+                    <td class="px-6 py-4 text-center text-slate-400 tabular-nums">${year}</td>
+                    <td class="px-6 py-4 text-xs text-slate-500">
+                        <span class="credits-loading animate-pulse">Chargement...</span>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+                
+                // Charger les crédits
+                const details = await getReleaseDetails(result.id);
+                const creditsCell = row.querySelector('.credits-loading').parentElement;
+                
+                if (details) {
+                    const credits = extractCredits(details);
+                    creditsCell.innerHTML = `
+                        <div class=" max-w-[200px]" title="${credits}">
+                            ${credits}
+                        </div>
+                    `;
+                } else {
+                    creditsCell.innerHTML = '<span class="text-slate-600">Erreur de chargement</span>';
+                }
+                
+                return row;
+            }
+
+            // Fonction pour afficher les résultats
+            async function displayResults(data, append = false) {
+                if (!data || !data.results || data.results.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="px-6 py-20 text-center">
+                                <div class="flex flex-col items-center gap-4">
+                                    <span class="material-symbols-outlined text-6xl text-slate-600">search_off</span>
+                                    <h3 class="text-2xl font-bold text-white">Aucun résultat trouvé</h3>
+                                    <p class="text-slate-400">Essayez avec d'autres mots-clés</p>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                    loadMoreButton.style.display = 'none';
+                    return;
+                }
+
+                // Mettre à jour le titre avec le nombre de résultats
+                const totalResults = data.pagination.items || data.results.length;
+                resultsTitle.innerHTML = `${totalResults} résultats pour <span class="text-primary">"${searchQuery}"</span>`;
+
+                // Effacer le tableau si ce n'est pas un append
+                if (!append) {
+                    tableBody.innerHTML = '';
+                }
+
+                // Créer les lignes progressivement
+                for (const result of data.results) {
+                    await createTableRow(result);
+                }
+
+                // Gérer le bouton "Charger plus"
+                totalPages = data.pagination.pages || 1;
+                currentPage = data.pagination.page || 1;
+                
+                if (currentPage >= totalPages) {
+                    loadMoreButton.style.display = 'none';
+                } else {
+                    loadMoreButton.style.display = 'flex';
+                }
+            }
+
+            // Fonction pour rediriger vers la page de détail
+            function goToDetail(releaseId) {
+                window.location.href = `detail.html?id=${releaseId}`;
+            }
+
+            // Charger plus de résultats
+            /*loadMoreButton.addEventListener('click', async () => {
+                const originalText = loadMoreButton.innerHTML;
+                loadMoreButton.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span>';
+                loadMoreButton.disabled = true;
+                
+                const data = await searchDiscogs(searchQuery, currentPage + 1);
+                if (data) {
+                    await displayResults(data, true);
+                }
+                
+                loadMoreButton.innerHTML = originalText;
+                loadMoreButton.disabled = false;
+            });*/
+
+            // Nouvelle recherche depuis la barre de recherche
+            if (searchInput) {
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        const newQuery = searchInput.value.trim();
+                        if (newQuery) {
+                            window.location.href = `search-music.html?q=${encodeURIComponent(newQuery)}`;
+                        }
+                    }
+                });
+            }
+
+            // Logo cliquable pour retour à l'accueil
+            const logo = document.querySelector('h1');
+            if (logo) {
+                logo.style.cursor = 'pointer';
+                logo.addEventListener('click', () => {
+                    window.location.href = 'index.html';
+                });
+            }
+
+            // Skeleton loader pendant le chargement initial
+            function showLoadingSkeleton() {
+                tableBody.innerHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    const row = document.createElement('tr');
+                    row.className = 'animate-pulse';
+                    row.innerHTML = `
+                        <td class="px-6 py-4">
+                            <div class="w-[60px] h-[60px] rounded-full bg-slate-700"></div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="h-4 bg-slate-700 rounded w-32"></div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="h-5 bg-slate-700 rounded w-48"></div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="h-4 bg-slate-700 rounded w-12 mx-auto"></div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="h-3 bg-slate-700 rounded w-40"></div>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+            }
+
+            // Charger les résultats au chargement de la page
+            if (searchQuery) {
+                showLoadingSkeleton();
+                searchDiscogs(searchQuery).then(data => {
+                    if (data) {
+                        displayResults(data);
+                    }
+                });
+            } else {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-6 py-20 text-center">
+                            <div class="flex flex-col items-center gap-4">
+                                <span class="material-symbols-outlined text-6xl text-slate-600">search</span>
+                                <h3 class="text-2xl font-bold text-white">Commencez une recherche</h3>
+                                <p class="text-slate-400">Entrez un artiste ou un titre dans la barre de recherche</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+        </script>
+    </body>
+</html>

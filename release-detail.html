@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <title>Melodex Release Detail</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "primary": "#007bff",
+                            "background-light": "#f5f7f8",
+                            "background-dark": "#0b0b0b",
+                        },
+                        fontFamily: {
+                            "display": ["Inter", "sans-serif"]
+                        },
+                        borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    },
+                },
+            }
+        </script>
+        <style>
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+            .glass-card {
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+        </style>
+    </head>
+    <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+            <!-- Navigation Header (Sticky) -->
+        <header class="sticky top-0 z-50 w-full glass-card border-b border-white/5 px-6 py-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-6">
+                    <a class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium" href="#">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        <span>Retour aux résultats</span>
+                    </a>
+                    <div class="hidden md:block h-6 w-px bg-white/10 mx-2"></div>
+                    <h2 class="hidden md:block text-sm font-bold tracking-tight text-white/90">ASTRAL JOURNEY - LUNAR ECHO</h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2 bg-white/5 rounded-full px-4 py-2 border border-white/10">
+                        <span class="material-symbols-outlined text-sm text-slate-400">search</span>
+                        <input class="bg-transparent border-none focus:ring-0 text-sm w-40 text-white placeholder-slate-500" placeholder="Search Melodex" type="text"/>
+                    </div>
+                    <button class="size-10 rounded-full bg-primary flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined">person</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="w-full">
+
+                <!-- Cinematic Hero Section -->
+            <section class="relative w-full h-[500px] flex items-end overflow-hidden">
+                
+                    <!-- Dynamic Blurred Background -->
+                <div class="absolute inset-0 z-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/80 to-transparent z-10"></div>
+                    <div class="w-full h-full bg-cover bg-center scale-110 blur-3xl opacity-40" data-alt="Abstract colorful nebula background for music album" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAC7IjfgjMvbD7vclLk5OajjhJHBeSA21AhimYzrsW3Rx8HwV9ls0laL4WEHK94Q-e_w9fQkr3p2-kypx-IgoKliswwXXMFaKLa6MV2Yi17Jmd_x6lHpchpv3uH8vTmvEvNJCZRwMSXkW5B7lKzWpkf1ApahsqgVFy2qKP5cBHVy-KKPJg61fsNejjQTB6TdPZGKgSEy3Qn706OWMfPw9TV21eQEp0DdnQ2ZZ7XfqbwsWMDgiG2smG5wDdZURLPgyPnow1PWX3dZkc');"></div>
+                </div>
+                
+                    <!-- Hero Content -->
+                <div class="relative z-20 max-w-7xl mx-auto w-full px-6 pb-12 flex flex-col md:flex-row items-end gap-8">
+                    <div class="shrink-0">
+                        <img alt="Album Cover" class="size-48 md:size-64 rounded-lg shadow-2xl shadow-black/50 border border-white/10" data-alt="Digital art of a neon cosmic explosion" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv3nh67YdAqzNof3AGRXnAP5M2ZGH5mh9Hr-pGF8ut8hWC_vZ8KpC3OHmugqDLyfiqMWhtEQk4qOIklGSGWUxTEMCEvk321cqdYzZQ3VJD3VMcRprYS4tG6iFp1oTyRowAGcb69dm2Az4ENsU_4mslrznIXvk43xojUGYhLZzmwSaZpDCFJMma_AA0IPCpLCNknKTF4_70my1oS4Lpp-8D7owq0uTv_Y98Ju4o4AKrd76hsog3gU7Kee-5OoIugqbCKFageI06xkM"/>
+                    </div>
+                    <div class="flex-1 flex flex-col gap-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-widest border border-primary/30">Album</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-white/60 text-xs font-bold uppercase tracking-widest border border-white/10">2024</span>
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tighter leading-none">Astral Journey</h1>
+                        <p class="text-2xl md:text-3xl font-medium text-slate-300">Lunar Echo</p>
+                        <div class="flex flex-wrap items-center gap-4 mt-4">
+                            <button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-bold transition-all transform hover:scale-105">
+                                <span class="material-symbols-outlined fill-1">play_arrow</span>Play
+                            </button>
+                            <button class="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-full font-bold border border-white/10 transition-all">
+                                <span class="material-symbols-outlined">add</span>Library
+                            </button>
+                            <button class="size-12 rounded-full bg-white/5 flex items-center justify-center text-white border border-white/10 hover:bg-white/10 transition-all">
+                                <span class="material-symbols-outlined">share</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+                <!-- Main Content Grid -->
+            <section class="max-w-7xl mx-auto px-6 py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+                        <!-- Left Column: Tracklist -->
+                    <div class="lg:col-span-2 flex flex-col gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2"><span class="material-symbols-outlined text-primary">queue_music</span>Tracklist</h3>
+                            <div class="space-y-1">
+
+                                    <!-- Table Header -->
+                                <div class="grid grid-cols-12 px-4 py-2 text-xs font-bold uppercase tracking-widest text-slate-500 border-b border-white/5">
+                                    <div class="col-span-1">#</div>
+                                    <div class="col-span-8">Title</div>
+                                    <div class="col-span-3 text-right">Duration</div>
+                                </div>
+
+                                    <!-- Track Items -->
+                                <div class="grid grid-cols-12 px-4 py-4 items-center group hover:bg-white/5 rounded transition-colors cursor-pointer">
+                                    <div class="col-span-1 text-slate-500 group-hover:hidden">1</div>
+                                    <div class="col-span-1 text-primary hidden group-hover:block"><span class="material-symbols-outlined text-sm">play_arrow</span></div>
+                                    <div class="col-span-8 flex flex-col">
+                                        <span class="font-semibold">Midnight Pulse</span>
+                                        <span class="text-xs text-slate-500">Lunar Echo</span>
+                                    </div>
+                                    <div class="col-span-3 text-right text-slate-400 font-mono text-sm">04:22</div>
+                                </div>
+                                <div class="grid grid-cols-12 px-4 py-4 items-center group hover:bg-white/5 rounded transition-colors cursor-pointer">
+                                    <div class="col-span-1 text-slate-500 group-hover:hidden">2</div>
+                                    <div class="col-span-1 text-primary hidden group-hover:block"><span class="material-symbols-outlined text-sm">play_arrow</span></div>
+                                    <div class="col-span-8 flex flex-col">
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-semibold text-primary">Orbital Drift</span>
+                                            <span class="text-[10px] px-1 bg-white/10 text-white/60 rounded">E</span>
+                                        </div>
+                                        <span class="text-xs text-slate-500">Lunar Echo</span>
+                                    </div>
+                                    <div class="col-span-3 text-right text-slate-400 font-mono text-sm">05:15</div>
+                                </div>
+                                <div class="grid grid-cols-12 px-4 py-4 items-center group hover:bg-white/5 rounded transition-colors cursor-pointer">
+                                    <div class="col-span-1 text-slate-500 group-hover:hidden">3</div>
+                                    <div class="col-span-1 text-primary hidden group-hover:block"><span class="material-symbols-outlined text-sm">play_arrow</span></div>
+                                    <div class="col-span-8 flex flex-col">
+                                        <span class="font-semibold">Stardust Memories</span>
+                                        <span class="text-xs text-slate-500">Lunar Echo</span>
+                                    </div>
+                                    <div class="col-span-3 text-right text-slate-400 font-mono text-sm">03:48</div>
+                                </div>
+                                <div class="grid grid-cols-12 px-4 py-4 items-center group hover:bg-white/5 rounded transition-colors cursor-pointer">
+                                    <div class="col-span-1 text-slate-500 group-hover:hidden">4</div>
+                                    <div class="col-span-1 text-primary hidden group-hover:block"><span class="material-symbols-outlined text-sm">play_arrow</span></div>
+                                    <div class="col-span-8 flex flex-col">
+                                        <span class="font-semibold">Gravity Well</span>
+                                        <span class="text-xs text-slate-500">Lunar Echo</span>
+                                    </div>
+                                    <div class="col-span-3 text-right text-slate-400 font-mono text-sm">06:10</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Credits Section -->
+                        <div class="pt-8 border-t border-white/5">
+                            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2"><span class="material-symbols-outlined text-primary">info</span>Credits</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                                <div class="flex flex-col gap-1">
+                                    <span class="text-xs uppercase font-bold text-slate-500 tracking-widest">Produced by</span>
+                                    <span class="text-white font-medium">Elena Voss, Marcus Thorne</span>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <span class="text-xs uppercase font-bold text-slate-500 tracking-widest">Mastering Engineer</span>
+                                    <span class="text-white font-medium">Sarah Jenkins at Deep Space Audio</span>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <span class="text-xs uppercase font-bold text-slate-500 tracking-widest">Writers</span>
+                                    <span class="text-white font-medium">Lunar Echo, David Sterling</span>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <span class="text-xs uppercase font-bold text-slate-500 tracking-widest">Art Direction</span>
+                                    <span class="text-white font-medium">Cyber-Void Studios</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                        <!-- Right Column: Metadata Sidebar -->
+                    <div class="flex flex-col gap-8">
+
+                            <!-- Info Card -->
+                        <div class="glass-card rounded-xl p-6 flex flex-col gap-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-3">Record Label</h4>
+                                <div class="flex items-center gap-3">
+                                    <div class="size-10 rounded bg-white/10 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-primary">token</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-white font-bold">Neon Pulse Records</span>
+                                        <span class="text-xs text-slate-500">Catalog: NPR-2024-08</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-3">Genre &amp; Style</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20">Synthwave</span>
+                                    <span class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20">Electronic</span>
+                                    <span class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20">Space Indie</span>
+                                    <span class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20">Ambient</span>
+                                </div>
+                            </div>
+                            <div class="pt-6 border-t border-white/5 space-y-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Released</span>
+                                    <span class="text-white">March 15, 2024</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Total Length</span>
+                                    <span class="text-white">12 Songs, 48 min</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Audio Quality</span>
+                                    <span class="text-primary font-bold">Hi-Res Lossless</span>
+                                </div>
+                            </div>
+                        </div>
+                            
+                            <!-- Additional Details Card -->
+                        <div class="bg-white/5 rounded-xl p-6 border border-white/5">
+                            <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">À propos de l'artiste</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Lunar Echo est un producteur multi-instrumentiste connu pour mélanger la nostalgie analogique des années 80 avec des paysages sonores futuristes. Basé à Berlin, son univers musical a été décrit comme « un voyage cinématographique à travers le cosmos ».
+                            </p>
+                            <button class="mt-4 text-primary text-sm font-bold flex items-center gap-1 hover:underline">Voir le profil complet<span class="material-symbols-outlined text-sm">chevron_right</span></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+                <!-- Footer -->
+            <footer class="max-w-7xl mx-auto px-6 py-12 border-t border-white/5 text-center">
+                <p class="text-slate-600 text-xs">© 2026 Melodex Service de Découverte Musicale. All Rights Reserved. Lunar Echo &amp; Neon Pulse Records.</p>
+            </footer>
+        </main>
+    </body>
+</html>
